@@ -1,0 +1,601 @@
+/* ============================================
+   NEXUS STUDIO — Design System
+   ============================================ */
+
+@import 'tailwindcss';
+
+/* Fingers rather than a cursor. */
+@custom-variant touch {
+  @media (hover: none), (pointer: coarse) {
+    @slot;
+  }
+}
+
+/* A phone held upright, where the page stacks. Landscape phones keep the wide layouts, because they're built on svh. */
+@custom-variant stacked {
+  @media (max-width: 47.99rem) and (orientation: portrait) {
+    @slot;
+  }
+}
+
+/* Spelled out, because Tailwind's own not-* can't negate a two-part media query. */
+@custom-variant not-stacked {
+  @media (min-width: 48rem), (orientation: landscape) {
+    @slot;
+  }
+}
+
+/* A phone on its side, too short to stack anything. */
+@custom-variant short {
+  @media (max-width: 63.99rem) and (max-height: 32.5rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'Cascadia Mono', Menlo, monospace;
+}
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-obsidian: #09090b;
+  --color-graphite: #131316;
+  --color-carbon: #1c1c20;
+  --color-iron: #29292d;
+  --color-bubble: #4b4c50;
+  --color-paper: #f8f8f8;
+  --color-electric: #6366f1;
+  --color-ultra: #a855f7;
+  --color-lilac: #cfbfff;
+  --color-live: #10b981;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --nav-h: clamp(60px, 4.8vw, 86px);
+  --nav-gap: clamp(8px, 1.1vw, 20px);
+  --gutter: 2vw;
+  --section-y: clamp(72px, 8.4vw, 168px);
+  --accent: linear-gradient(120deg, #6366f1 0%, #a855f7 100%);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-electric);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+  }
+}
+
+/* --- Lenis --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* --- Type --- */
+@utility text-display-xl {
+  font-size: clamp(2.75rem, 6.67vw, 9rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 32;
+}
+
+@utility text-display-lg {
+  font-size: clamp(2.5rem, 4.6vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 32;
+}
+
+@utility text-display-md {
+  font-size: clamp(1.625rem, 2.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 32;
+}
+
+@utility text-kicker {
+  font-size: 0.8125rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* Anton is condensed by default; the stretch gives it the poster proportions. A poster word is one line:
+   where it has to fit a narrow screen, its font size comes from the container's width. */
+@utility poster {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+  white-space: nowrap;
+  transform: scaleY(1.15);
+  transform-origin: bottom left;
+}
+
+@layer components {
+  /* --- Hero entrance: hidden on the server so nothing flashes before GSAP takes over --- */
+  .hero-char {
+    transform: translateY(120%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-char {
+      transform: none;
+    }
+  }
+
+  /* --- Iridescent ring (Book a Call) --- */
+  @property --ring-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  .ring-iridescent {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ring-iridescent::before {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--ring-angle),
+      #6366f1,
+      #a855f7,
+      #f472b6,
+      #fb923c,
+      #34d399,
+      #38bdf8,
+      #6366f1
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: ring-spin 5s linear infinite;
+  }
+
+  @keyframes ring-spin {
+    to {
+      --ring-angle: 360deg;
+    }
+  }
+
+  /* --- Text roll --- */
+  .roll {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    line-height: 1.25;
+    white-space: pre;
+  }
+
+  .roll-line {
+    display: inline-flex;
+  }
+
+  .roll-line + .roll-line {
+    position: absolute;
+    inset: 0;
+  }
+
+  .roll-char {
+    display: inline-block;
+    transition: transform 0.55s var(--ease-expo);
+    transition-delay: calc(var(--i) * 12ms);
+  }
+
+  .roll-line + .roll-line .roll-char {
+    transform: translateY(115%);
+  }
+
+  @media (hover: hover) {
+    .roll-host:hover .roll-line:first-child .roll-char {
+      transform: translateY(-115%);
+    }
+
+    .roll-host:hover .roll-line + .roll-line .roll-char {
+      transform: none;
+    }
+  }
+
+  /* Touch screens roll the label under the finger, and the button gives a little. */
+  @media (hover: none), (pointer: coarse) {
+    .roll-host {
+      transition: scale 0.25s var(--ease-expo);
+    }
+
+    .roll-host:active {
+      scale: 0.97;
+    }
+
+    .roll-host:active .roll-line:first-child .roll-char {
+      transform: translateY(-115%);
+    }
+
+    .roll-host:active .roll-line + .roll-line .roll-char {
+      transform: none;
+    }
+  }
+
+  /* --- Nav link underline --- */
+  .nav-underline {
+    position: relative;
+  }
+
+  .nav-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  @media (hover: hover) {
+    .nav-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+
+  .nav-underline[data-open='true']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* --- Progressive blur along the bottom of the viewport --- */
+  .progressive-blur {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    height: clamp(64px, 8vh, 104px);
+    pointer-events: none;
+  }
+
+  .progressive-blur > i {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .progressive-blur > i:nth-child(1) {
+    backdrop-filter: blur(1px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 25%);
+  }
+
+  .progressive-blur > i:nth-child(2) {
+    backdrop-filter: blur(2px);
+    mask-image: linear-gradient(to bottom, transparent 25%, #000 50%);
+  }
+
+  .progressive-blur > i:nth-child(3) {
+    backdrop-filter: blur(4px);
+    mask-image: linear-gradient(to bottom, transparent 50%, #000 75%);
+  }
+
+  .progressive-blur > i:nth-child(4) {
+    backdrop-filter: blur(9px);
+    mask-image: linear-gradient(to bottom, transparent 75%, #000 100%);
+  }
+
+  /* Phones keep two of the four layers: each is a full-width backdrop filter redrawn on every scroll frame. */
+  @media (hover: none), (pointer: coarse) {
+    .progressive-blur > i:nth-child(1),
+    .progressive-blur > i:nth-child(3) {
+      display: none;
+    }
+  }
+
+  /* The works stage is a full-screen scene with its own panels, so it hides what floats over the page. */
+  .works-live .progressive-blur {
+    visibility: hidden;
+  }
+
+  /* --- Bento spotlight: fill plus a glow that only shows on the cell border --- */
+  .spot {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+  }
+
+  .spot::before,
+  .spot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .spot::before {
+    background: radial-gradient(
+      520px circle at var(--mx) var(--my),
+      rgba(168, 85, 247, 0.16),
+      rgba(99, 102, 241, 0.06) 45%,
+      transparent 70%
+    );
+  }
+
+  .spot::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      360px circle at var(--mx) var(--my),
+      rgba(216, 180, 254, 0.95),
+      rgba(99, 102, 241, 0.4) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  @media (hover: hover) {
+    .spot-field:hover .spot::before,
+    .spot-field:hover .spot::after {
+      opacity: 1;
+    }
+  }
+
+  /* Touch screens light each cell as it crosses the screen, and scrolling walks the glow around its border. */
+  .spot.is-live::before,
+  .spot.is-live::after {
+    opacity: 1;
+  }
+
+  /* --- Marquee --- */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 44s linear infinite;
+  }
+
+  /* Hover only, because a tap leaves :hover stuck on touch screens and would freeze the row for good. */
+  @media (hover: hover) {
+    .marquee-field:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .fade-edges {
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+
+  /* --- Dissolves the dancer's floor light into the section, so the canvas has no visible edge --- */
+  .stage-fade {
+    -webkit-mask:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to top, transparent, #000 7%);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to top, transparent, #000 7%);
+    mask-composite: intersect;
+  }
+
+  /* --- Flowing connectors inside the workflow mockups --- */
+  .flow-dash {
+    stroke-dasharray: 5 7;
+    animation: flow-dash 1.1s linear infinite;
+  }
+
+  @keyframes flow-dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+
+  /* --- Live status pulse --- */
+  .pulse-dot {
+    position: relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: pulse-dot 2s var(--ease-expo) infinite;
+  }
+
+  @keyframes pulse-dot {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  /* --- Works stage: each project's overlay fades on --show, which the scroll position writes --- */
+  @media (prefers-reduced-motion: no-preference) {
+    .work-rise,
+    .work-fall {
+      opacity: var(--show, 0);
+    }
+
+    .work-rise {
+      transform: translateY(calc((1 - var(--show, 0)) * 26px));
+    }
+
+    .work-fall {
+      transform: translateY(calc((1 - var(--show, 0)) * -18px));
+    }
+  }
+
+  /* --- Chat: the typing dots, and the tap ripple on a calendar avatar --- */
+  .typing-dots i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: typing-dot 1.2s ease-in-out infinite;
+  }
+
+  .typing-dots i:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .typing-dots i:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      transform: none;
+      opacity: 0.45;
+    }
+
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  .call-touch {
+    position: absolute;
+    inset: -22%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    animation: call-touch 1.1s var(--ease-expo) forwards;
+  }
+
+  @keyframes call-touch {
+    0% {
+      transform: scale(0.55);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  /* --- The orb's stand-in when WebGL is unavailable --- */
+  .orb-fallback {
+    background: radial-gradient(circle at 56% 50%, #ff6a58 0, #c40f1e 15%, #4a0309 29%, transparent 30%), #000;
+  }
+
+  /* --- Showreel poster when WebGL is unavailable --- */
+  .reel-fallback {
+    background:
+      radial-gradient(60% 80% at 25% 20%, rgba(168, 85, 247, 0.75), transparent 70%),
+      radial-gradient(55% 70% at 80% 75%, rgba(99, 102, 241, 0.85), transparent 70%),
+      #09090b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .flow-dash,
+    .pulse-dot::after,
+    .ring-iridescent::before,
+    .typing-dots i,
+    .call-touch {
+      animation: none;
+    }
+
+    .call-touch {
+      opacity: 0;
+    }
+
+    .roll-char {
+      transition: none;
+    }
+  }
+}
