@@ -199,6 +199,7 @@ export const works: {
   metric: string;
   metricLabel: string;
   href: string;
+  github?: string;
   domain: string;
   cta: string;
   ctaShort: string;
@@ -206,6 +207,60 @@ export const works: {
   palette: [string, string, string];
   accent: string;
 }[] = [
+  {
+    title: 'Seven Vow Stories',
+    poster: 'SEVEN VOWS',
+    year: '2026',
+    niche: 'Photography studio website',
+    pills: ['Next.js', 'WebGL', 'GSAP'],
+    impact: 'A wedding photography studio site where each of seven vows is a story card on a rotating 3D carousel, with chapter-by-chapter storytelling and sound.',
+    metric: '7',
+    metricLabel: 'vows, one story each',
+    href: 'https://sevenvowstories-two.vercel.app/',
+    github: 'https://github.com/ahmedthousifgit571/sevenvowstories',
+    domain: 'sevenvowstories-two.vercel.app',
+    cta: 'Visit live site',
+    ctaShort: 'Visit',
+    image: '/works/sevenvows.webp',
+    palette: ['#8a3a1a', '#4a1f0d', '#e8c98a'],
+    accent: '#c4673a',
+  },
+  {
+    title: 'SenseImage',
+    poster: 'SENSEIMAGE',
+    year: '2026',
+    niche: 'Drone business website',
+    pills: ['Next.js', 'Three.js', 'GSAP'],
+    impact: 'A website for an Indian counter-UAV drone company, featuring a 3D interceptor drone over the clouds, a day and night mode and a field-demo enquiry flow.',
+    metric: '3D',
+    metricLabel: 'interactive drone model',
+    href: 'https://sense-image.vercel.app/',
+    github: 'https://github.com/ahmedthousifgit571/senseImage',
+    domain: 'sense-image.vercel.app',
+    cta: 'Visit live site',
+    ctaShort: 'Visit',
+    image: '/works/senseimage.webp',
+    palette: ['#2c4a6b', '#142335', '#f0c28a'],
+    accent: '#4d7aa8',
+  },
+  {
+    title: '18th Avenue',
+    poster: '18TH AVENUE',
+    year: '2026',
+    niche: 'Architecture business website',
+    pills: ['Next.js', 'GSAP', 'Three.js'],
+    impact: 'A cinematic site for a residential development in Bandar Seri Begawan, Brunei, with full-bleed film, a pinned 3D image intro and an interactive residences picker.',
+    metric: '3D',
+    metricLabel: 'residences picker',
+    href: 'https://18thavenue.com.bn',
+    github: 'https://github.com/ahmedthousifgit571/18th-avenue',
+    domain: '18thavenue.com.bn',
+    cta: 'Visit live site',
+    ctaShort: 'Visit',
+    image: '/works/avenue18.webp',
+    palette: ['#314759', '#1b2a36', '#a68150'],
+    accent: '#5d86a3',
+  },
   {
     title: 'Faizura Trading',
     poster: 'FAIZURA',
